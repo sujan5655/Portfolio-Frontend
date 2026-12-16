@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="wave" x1="180" y1="225" x2="620" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)" />
+  <circle cx="400" cy="225" r="135" stroke="url(#wave)" stroke-opacity="0.25" stroke-width="2" />
+  <circle cx="400" cy="225" r="98" stroke="url(#wave)" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="256" y="205" width="12" height="40" rx="6" fill="url(#wave)" />
+  <rect x="284" y="180" width="12" height="90" rx="6" fill="url(#wave)" />
+  <rect x="312" y="160" width="12" height="130" rx="6" fill="url(#wave)" />
+  <rect x="340" y="190" width="12" height="70" rx="6" fill="url(#wave)" />
+  <rect x="368" y="145" width="12" height="160" rx="6" fill="url(#wave)" />
+  <rect x="396" y="170" width="12" height="110" rx="6" fill="url(#wave)" />
+  <rect x="424" y="150" width="12" height="150" rx="6" fill="url(#wave)" />
+  <rect x="452" y="188" width="12" height="74" rx="6" fill="url(#wave)" />
+  <rect x="480" y="165" width="12" height="120" rx="6" fill="url(#wave)" />
+  <rect x="508" y="192" width="12" height="66" rx="6" fill="url(#wave)" />
+  <rect x="536" y="208" width="12" height="34" rx="6" fill="url(#wave)" />
+</svg>

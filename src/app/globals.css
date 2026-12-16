@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens. Components use semantic classes (bg-canvas, text-fg, border-line,
+ * text-accent …) so both themes come from these variables alone.
+ * Dark is the default; [data-theme="light"] on <html> switches palettes.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Natural palette: stone paper, pine-charcoal ink, pine green, lake blue,
+ * ochre and clay. Light is the default; dark is a deep forest night.
+ */
+:root,
+[data-theme="light"] {
+  --base: #f4f5f1; /* stone paper */
+  --raised: #ffffff;
+  --surface: #ebede7;
+  --line: #dde0d8;
+  --line-strong: #c7ccc2;
+  --fg: #1d2621; /* pine-charcoal ink */
+  --muted: #545f58;
+  --subtle: #7a847c;
+  --accent: #2e5e4e; /* pine green */
+  --accent-strong: #234a3d;
+  --accent-fg: #ffffff;
+  --accent-soft: #e1ebe4;
+  --signal: #3d6f8e; /* lake blue */
+  --signal-soft: #e0eaf0;
+  --ochre: #b07a2a;
+  --clay: #a14f3d;
+  /* Soft section tints */
+  --lavender: #e7ecec; /* mist */
+  --sky: #e0eaf0; /* lake */
+  --rose: #f2e5df; /* clay */
+  --mint: #e3ece4; /* sage */
+  --butter: #f3ecdc; /* sand */
+  --danger: #b4412f;
+  --success: #2f7a55;
+  --grid: rgba(46, 94, 78, 0.08);
+  --shadow-sm: 0 1px 2px rgba(29, 38, 33, 0.05), 0 2px 8px -2px rgba(29, 38, 33, 0.06);
+  --shadow: 0 1px 3px rgba(29, 38, 33, 0.05), 0 18px 40px -20px rgba(29, 38, 33, 0.2);
+  --shadow-accent: 0 8px 20px -10px rgba(46, 94, 78, 0.45);
+  color-scheme: light;
+}
+
+/* Optional dark mode: forest at night. Also used for the hero code panel and footer. */
+[data-theme="dark"] {
+  --base: #121815;
+  --raised: #1a221e;
+  --surface: #232d28;
+  --line: #2e3a33;
+  --line-strong: #435249;
+  --fg: #e8ece6;
+  --muted: #a9b4ac;
+  --subtle: #7f8b83;
+  --accent: #8fc0a8;
+  --accent-strong: #a9d3be;
+  --accent-fg: #102019;
+  --accent-soft: #23362e;
+  --signal: #8db7d1;
+  --signal-soft: #1e2f3a;
+  --ochre: #d7aa62;
+  --clay: #d48a77;
+  --lavender: #1d2624;
+  --sky: #1c2a31;
+  --rose: #2c211e;
+  --mint: #1c2a22;
+  --butter: #2a261b;
+  --danger: #e08a7a;
+  --success: #7fc49c;
+  --grid: rgba(169, 180, 172, 0.07);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  --shadow-accent: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--base);
+  --color-raised: var(--raised);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal-soft: var(--signal-soft);
+  --color-ochre: var(--ochre);
+  --color-clay: var(--clay);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-signal: var(--signal);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--base);
+    color: var(--fg);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Dotted grid used behind the hero and footer. */
+.dot-grid {
+  background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+
+/* Blinking caret for the agent trace. */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.animate-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+/*
+ * Per-project colour identity. Each project element sets --p-accent, --p-soft,
+ * --p-from, --p-to and --p-ink inline (see projectThemeStyle in content/types.ts).
+ * --p-tint and --p-text adapt those colours to the current theme.
+ */
+.project-theme,
+.color-theme {
+  --p-tint: var(--p-soft);
+  --p-text: var(--p-ink);
+  --p-shadow: color-mix(in oklab, var(--p-accent) 14%, rgba(29, 38, 33, 0.12));
+  --p-shadow-strong: color-mix(in oklab, var(--p-accent) 22%, rgba(29, 38, 33, 0.18));
+}
+[data-theme="dark"] .project-theme,
+[data-theme="dark"] .color-theme {
+  --p-tint: color-mix(in oklab, var(--p-accent) 16%, var(--raised));
+  --p-text: color-mix(in oklab, var(--p-accent) 55%, white);
+  --p-shadow: color-mix(in oklab, var(--p-accent) 25%, transparent);
+  --p-shadow-strong: color-mix(in oklab, var(--p-accent) 35%, transparent);
+}
+
+
+/* Highlight colour for key words (kept as a class so the look is set in one place). */
+.text-gradient {
+  color: var(--accent);
+}
+
+/* Hand-drawn style underline under highlighted words. */
+.underline-ochre {
+  background-image: linear-gradient(transparent 82%, color-mix(in oklab, var(--ochre) 45%, transparent) 82%, color-mix(in oklab, var(--ochre) 45%, transparent) 94%, transparent 94%);
+}
